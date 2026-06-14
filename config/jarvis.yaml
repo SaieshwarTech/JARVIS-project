@@ -1,0 +1,84 @@
+# JARVIS Configuration
+# Joint Autonomous Reasoning Virtual Intelligence System
+# Owner: Sai
+
+system:
+  name: "JARVIS"
+  owner: "Sai"
+  version: "1.0.0"
+  debug: false
+  log_level: "INFO"
+
+hardware:
+  cpu: "Intel Core i5-11260H"
+  cores: 12
+  ram_gb: 14
+  gpu: "NVIDIA RTX 2050"
+  vram_gb: 4
+
+ai:
+  primary_model: "jarvis"
+  fallback_model: "qwen2.5-coder:7b"
+  coding_model: "qwen2.5-coder:7b"
+  fast_model: "jarvis"
+  ollama_host: "http://localhost:11434"
+  context_length: 8192
+  temperature: 0.7
+  max_tokens: 2048
+
+voice:
+  wake_word: "hey jarvis"
+  wake_word_sensitivity: 0.7
+  stt_model: "base"
+  tts_voice: "en_US-lessac-medium"
+  speech_rate: 175
+  volume: 1.0
+  language: "en"
+  continuous_listening: true
+
+memory:
+  db_path: "/home/saieshwar/Desktop/JARVIS/data/jarvis.db"
+  chroma_path: "/home/saieshwar/Desktop/JARVIS/data/chroma"
+  short_term_limit: 50
+  long_term_enabled: true
+  vector_search_enabled: true
+  embedding_model: "nomic-embed-text"
+
+safety:
+  default_level: 2
+  require_approval_for:
+    - "delete_files"
+    - "format_drives"
+    - "kill_process"
+    - "remove_git_repo"
+    - "docker_remove"
+
+api:
+  host: "0.0.0.0"
+  port: 8765
+  cors_origins: ["http://localhost:3000", "http://localhost:5173"]
+  secret_key: "jarvis-secret-key-change-in-production"
+
+desktop:
+  theme: "dark_glass"
+  opacity: 0.92
+  accent_color: "#00d4ff"
+  width: 1200
+  height: 800
+  always_on_top: false
+  start_minimized: false
+
+paths:
+  home: "/home/saieshwar"
+  desktop: "/home/saieshwar/Desktop"
+  projects: "/home/saieshwar/Projects"
+  documents: "/home/saieshwar/Documents"
+  downloads: "/home/saieshwar/Downloads"
+  scripts: "/home/saieshwar/Scripts"
+
+integrations:
+  vscode: true
+  git: true
+  docker: true
+  browser: "brave"
+  terminal: "gnome-terminal"
